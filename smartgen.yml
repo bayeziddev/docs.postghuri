@@ -7,9 +7,10 @@ app_url: https://postghuri.connectwithbayezid.it.com
 
 # One theme only. build.py removes the theme switcher.
 theme:
-  name: premium
+  name: apiplay
 
 nav:
+  - Open PostGhuri: https://postghuri.connectwithbayezid.it.com
   - Home: index.md
   - Start here:
       - What PostGhuri does: start/overview.md

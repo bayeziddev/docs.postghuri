@@ -13,7 +13,8 @@ python -m http.server 8000 --directory site
 |---|---|
 | `docs/` | The pages, in Markdown |
 | `smartgen.yml` | Name, address and menu. A new page must be added here |
-| `build.py` | Builds the site, removes the theme switcher, and stops on missing pages and broken links |
+| `build.py` | Builds the site in the API Playground theme, removes the theme switcher, adds the search, and stops on missing pages and broken links. Always build with this, not with `smartgen-docs` directly |
+| `search.js` | The search box |
 | `.github/workflows/site.yml` | Checks every pull request and publishes `main` to GitHub Pages |
 
 ## Publishing, once

@@ -3,6 +3,7 @@ name: Deploy site
 on:
   push:
     branches: ["main"]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -11,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: "pages-${{ github.ref }}"
   cancel-in-progress: false
 
 jobs:
@@ -29,12 +30,11 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install smartgen-docs
+          pip install -r requirements.txt
 
+      # build.py removes the theme switcher. Calling smartgen-docs directly brings it back.
       - name: Build static site
-        # Eta apnar core engine-tike directly call korbe
-        run: |
-          python -c "from smartgen_docs.core import Builder; Builder(config_path='smartgen.yml', site_dir='site').build()"
+        run: python build.py
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -42,6 +42,7 @@ jobs:
           path: "site"
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
