@@ -1,0 +1,39 @@
+site_name: PostGhuri Docs
+site_url: https://docs.connectwithbayezid.it.com
+site_author: Connect with Bayezid
+site_description: How PostGhuri works, how to connect an AI agent through MCP, and how Pages are connected.
+repo_url: https://github.com/bayeziddev/docs.postghuri
+app_url: https://postghuri.connectwithbayezid.it.com
+
+# One theme only. build.py removes the theme switcher.
+theme:
+  name: premium
+
+nav:
+  - Home: index.md
+  - Start here:
+      - What PostGhuri does: start/overview.md
+      - Who can use it: start/access.md
+      - First post: start/first-post.md
+  - Dashboard:
+      - Writing posts: dashboard/posts.md
+      - Approval and scheduling: dashboard/publishing.md
+      - Limits and pauses: dashboard/limits.md
+  - AI agents (MCP):
+      - How MCP works here: mcp/overview.md
+      - Connect Claude: mcp/claude.md
+      - Connect Manus and others: mcp/access-keys.md
+      - Tools: mcp/tools.md
+      - Sign-in with OAuth: mcp/oauth.md
+      - Errors: mcp/errors.md
+  - Pages and platforms:
+      - Connect a Facebook Page: pages/facebook.md
+      - What each platform needs: pages/platforms.md
+      - Webhooks: pages/webhooks.md
+  - Reference:
+      - Addresses: reference/addresses.md
+      - Security: reference/security.md
+      - Data and deletion: reference/data.md
+  - Help:
+      - Questions: help/faq.md
+      - Changelog: help/changelog.md
