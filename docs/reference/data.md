@@ -11,7 +11,7 @@ The [privacy policy](https://postghuri.connectwithbayezid.it.com/privacy) is the
 | Agents' names, permissions and calls | So that the owner sees what they did |
 | With Facebook Login: the ID of the account and business, and the encrypted token | To use the access that was given |
 
-Photos and videos are deleted from storage about 30 days after a post is published or cancelled.
+Photos and videos are deleted from storage within a few hours after a post is published or cancelled.
 
 ## Disconnecting
 
