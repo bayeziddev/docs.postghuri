@@ -39,4 +39,4 @@ An agent can **never** approve, schedule, publish or delete, and it never sees a
 
 ## Taking access back
 
-On the **AI agents** page the owner sees every agent and what it did. **Disconnect** ends its access at once.
+The owner chooses which Pages each agent may see. Posts of other Pages are not shown to it. On the **AI agents** page the owner can change this, and sees every agent and what it did. **Disconnect** ends its access at once.

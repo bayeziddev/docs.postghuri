@@ -13,7 +13,7 @@ An agent sees only the tools that its permissions allow. Answers are JSON inside
 
 ## get_overview
 
-No input. Returns the time in Bangladesh and the list of Pages. For each Page: its `page_id` and name, whether it is for testing, whether publishing is paused, the posts of the last hour and day, and both limits.
+No input. Returns the time in Bangladesh and the Pages the owner gave this agent. For each Page: its `page_id` and name, whether it is for testing, whether publishing is paused, the posts of the last hour and day, and both limits.
 
 ## list_posts
 
