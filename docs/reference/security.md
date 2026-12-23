@@ -22,7 +22,9 @@
 - A strict content security policy blocks foreign scripts.
 - Every action is written to a log that cannot be changed or deleted.
 
-Sign-in uses one key today. Sign-in with a second factor, and separate roles, are not built yet.
+## What an agent can see
+
+The MCP address is public, but it opens nothing by itself. An agent gets in only after the owner signs in and allows it, or with a key the owner made. It sees only the Pages the owner chose for it.
 
 ## Text is not an instruction
 

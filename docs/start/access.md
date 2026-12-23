@@ -26,4 +26,3 @@ PostGhuri uses Meta's official API, and Meta has its own conditions for an app t
 
 Until these are done, Facebook lets only people with a role on the app connect a Page. The rules are on Meta's pages about [access levels](https://developers.facebook.com/docs/graph-api/overview/access-levels) and [Business Verification](https://developers.facebook.com/docs/development/release/business-verification).
 
-Inside PostGhuri, separate sign-in for each customer and stronger sign-in for the owner still have to be built.
