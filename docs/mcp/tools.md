@@ -4,7 +4,7 @@ An agent sees only the tools that its permissions allow. Answers are JSON inside
 
 | Tool | Permission | Does |
 |---|---|---|
-| [get_overview](#get_overview) | `posts:read` | The Page, the time, the limits |
+| [get_overview](#get_overview) | `posts:read` | The Pages, the time, the limits |
 | [list_posts](#list_posts) | `posts:read` | Posts, last changed first |
 | [get_post](#get_post) | `posts:read` | One post |
 | [get_platform_requirements](#get_platform_requirements) | `posts:read` | What each platform needs |
@@ -13,12 +13,13 @@ An agent sees only the tools that its permissions allow. Answers are JSON inside
 
 ## get_overview
 
-No input. Returns the Page's name, the time in Bangladesh, whether publishing is paused, the posts of the last hour and day, and both limits.
+No input. Returns the time in Bangladesh and the list of Pages. For each Page: its `page_id` and name, whether it is for testing, whether publishing is paused, the posts of the last hour and day, and both limits.
 
 ## list_posts
 
 | Input | Type | Needed | Meaning |
 |---|---|---|---|
+| `page_id` | text | no | Only this Page. All Pages if left out |
 | `status` | text | no | `draft`, `approved`, `scheduled`, `publishing`, `published`, `failed`, `needs_check` or `cancelled` |
 | `limit` | whole number | no | 1 to 50. 20 if left out |
 
@@ -33,6 +34,7 @@ A post looks like this:
 ```json
 {
   "id": "0b1f7c1e-3f0a-4c56-9a53-2f1d6a1f9b10",
+  "page": "Example Page",
   "status": "draft",
   "version": 1,
   "text": "We are open until 9 pm this week.",
@@ -57,6 +59,7 @@ No input. Returns the list on [What each platform needs](../pages/platforms.md).
 
 | Input | Type | Needed | Meaning |
 |---|---|---|---|
+| `page_id` | text | if there are several Pages | The Page's ID from `get_overview` |
 | `text` | text | yes | The full text, up to 5,000 characters, without Markdown |
 | `link` | text | no | One `https://` address |
 
@@ -67,12 +70,12 @@ No input. Returns the list on [What each platform needs](../pages/platforms.md).
   "method": "tools/call",
   "params": {
     "name": "create_draft",
-    "arguments": { "text": "We are open until 9 pm this week." }
+    "arguments": { "page_id": "1234567890", "text": "We are open until 9 pm this week." }
   }
 }
 ```
 
-Returns the saved post. Photos and videos are added by the owner in the dashboard.
+Returns the saved post. A draft is for one Page. The owner cannot approve the same text for two Pages within 30 days. Photos and videos are added by the owner in the dashboard.
 
 ## update_draft
 

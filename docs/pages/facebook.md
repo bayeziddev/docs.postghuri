@@ -13,7 +13,7 @@ PostGhuri never asks for a Facebook password. Access is given on Facebook's own 
 5. PostGhuri's server swaps the code for an access token and stores it encrypted.
 6. The owner chooses which of the shared Pages to add.
 
-A new Page is **locked**. Nothing is posted there. Posting to more than one Page is not built yet.
+A new Page is **locked**. Nothing is posted there. The owner's own Pages do not use this way: they are assigned in Meta Business settings, and each post is written for one of them.
 
 ## Official method
 
